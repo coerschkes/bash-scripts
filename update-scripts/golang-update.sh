@@ -18,9 +18,9 @@ load_latest_version() {
 }
 
 install_latest_version() {
-  VERSION_FILE=$1$VERSION_FILE_POSTFIX
+  VERSION_FILE=$LATEST_VERSION$VERSION_FILE_POSTFIX
 
-  if [[ "$1" =~ $INPUT_VERSION_REGEX ]]; then
+  if [[ "$LATEST_VERSION" =~ $INPUT_VERSION_REGEX ]]; then
     curl -s -L -o "$TMP_FOLDER$VERSION_FILE" "$DOWNLOAD_ADDR$VERSION_FILE"
     echo "removing old version.."
     sudo rm -rf /usr/local/go
@@ -32,5 +32,5 @@ install_latest_version() {
 }
 
 cleanup() {
-  rm $VERSION_FILE
+  rm $TMP_FOLDER$VERSION_FILE
 }
