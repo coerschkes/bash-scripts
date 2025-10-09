@@ -22,7 +22,8 @@ load_latest_version() {
 install_latest_version() {
   curl -s -L -o "$TMP_FOLDER$NAME.deb" "$LATEST_DOWNLOAD_URL"
   echo "Installing apt package silently.."
-  sudo apt install "$TMP_FOLDER$NAME.deb" >/dev/null
+  sudo apt install -y "$TMP_FOLDER$NAME.deb" >/dev/null
+  cp -f $SCRIPT_HOME/assets/catppuccin-frappe.conf ~/.config/ghostty/themes/catppuccin-frappe.conf
 }
 
 cleanup() {
