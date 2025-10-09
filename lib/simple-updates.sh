@@ -43,6 +43,14 @@ updateGoimports() {
   echo "finished updates"
 }
 
+updateOhMyBash() {
+  print_update_banner "Oh my bash"
+  current_dir=$(pwd)
+  cd ~/.oh-my-bash
+  git pull
+  cd $current_dir
+}
+
 updateSystem
 loadNvm
 updateNode
@@ -50,3 +58,4 @@ updateNpm
 updateAngular
 updatePrettier
 updateGoimports
+updateOhMyBash
